@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/borderdetail.css">
+    <link rel="stylesheet" href="/css/write.css">
+    <title>글 작성</title>
+</head>
+
+<body>
+    <%- include('partials/headerbar', { user: user }) %>
+
+        <div class="title-containor">
+            <h3>
+                <input type="text" name="title" placeholder="제목을 입력하세요" required form="writeForm">
+            </h3>
+
+            <div class="infor">
+                <div>
+                    <%= user.user_name %> | 작성 중
+                </div>
+            </div>
+        </div>
+        <div class="content-containor">
+            <textarea name="content" placeholder="내용을 입력하세요" required form="writeForm"></textarea>
+        </div>
+
+        <form id="writeForm" action="/border/add" method="post">
+            <div class="btn-containor">
+                <button type="submit">등록</button>
+                <a id="checking" href="/border">취소</a>
+            </div>
+        </form>
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    const check = document.getElementById("checking");
+    if (check) {
+        check.addEventListener("click", function (event) {
+            event.preventDefault();
+            Swal.fire({
+                title: "작성중인 내용이 사라집니다.",
+                text: "취소하시겠습니까?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "예",
+                cancelButtonText: "돌아가기",
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "/border";
+                }
+            });
+        });
+    }
+</script>
+
+</html>

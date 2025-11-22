@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/border.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>검색 결과</title>
+</head>
+
+<body>
+    <%- include('partials/headerbar', { user: user }) %>
+
+        <div class="list-container">
+            <h2>“<%= keyword %>” 검색 결과</h2>
+
+            <table class="border-table">
+                <thead>
+                    <tr>
+                        <th class="id">번호</th>
+                        <th class="title">제목</th>
+                        <th class="name">작성자</th>
+                        <th class="view">조회수</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% if (posts && posts.length> 0) { %>
+                        <% posts.forEach(function(b) { %>
+                            <tr class="<%= b.is_announcement ? 'announcement' : '' %>">
+                                <td class="id">
+                                    <%= b.border_id %>
+                                </td>
+                                <td class="title">
+                                    <% if (b.is_announcement) { %>
+                                        <strong>[공지사항]</strong>
+                                        <% } %>
+                                            <a href="/border/<%= b.border_id %>">
+                                                <%= b.title %>
+                                            </a>
+                                </td>
+                                <td class="name">
+                                    <%= b.user_name %>
+                                </td>
+                                <td class="view">
+                                    <%= b.views %>
+                                </td>
+                            </tr>
+                            <% }) %>
+                                <% } else { %>
+                                    <tr>
+                                        <td colspan="4" class="empty">
+                                            “<%= keyword %>”에 대한 검색 결과가 없습니다.
+                                        </td>
+                                    </tr>
+                                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <a href="/border">전체 게시글 보기</a>
+        </div>
+</body>
+
+</html>

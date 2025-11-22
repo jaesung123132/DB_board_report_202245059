@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/borderdetail.css">
+    <title>상세 페이지</title>
+</head>
+
+<body>
+    <%- include('partials/headerbar', { user: user }) %>
+
+        <div class="title-containor">
+            <h3>
+                <%= post.title %>
+            </h3>
+
+            <div class="infor">
+                <div>
+                    <%= post.user_name %> |
+                        <%= new Date(post.updated_at).toISOString().slice(0,19).replace('T',' ') %>
+            </div>
+            <div class="views">
+    <span>조회 <%= post.views %></span>
+    
+    <% if(user && user.user_id === post.user_id) { %>
+    <form action="/border/update/<%= post.border_id %>" method="get">
+        <button type="submit">수정</button>
+    </form>
+
+    <form id="deleteForm" action="/border/delete/<%= post.border_id %>" method="get">
+        <button type="button" id="deleteBtn">삭제</button>
+    </form>
+    <% } %>
+</div>
+
+        </div>
+    </div>
+
+    <div class="content-containor">
+    <%- post.content.replace(/\n/g, "<br>") %>
+                </div>
+
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    const deleteBtn = document.getElementById("deleteBtn");
+    if (deleteBtn) {
+        deleteBtn.addEventListener("click", function (event) {
+            event.preventDefault();
+            Swal.fire({
+                title: "정말 삭제하시겠습니까?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "삭제",
+                cancelButtonText: "취소",
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById("deleteForm").submit();
+                }
+            });
+        });
+    }
+</script>
+
+</html>

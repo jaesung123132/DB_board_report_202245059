@@ -1,0 +1,79 @@
+<div class="top-bar">
+    <div class="logo-area">
+        <a href="/border">Database Report</a>
+    </div>
+    <div class="search-container">
+        <div class="search-area">
+            <form action="/search/result" method="get">
+                <input class="animation" type="text" name="keyword" placeholder="Search...">
+                <button class="search-btn">
+                    <svg fill="none" viewBox="0 0 18 18" height="18" width="18" class="search-header__icon">
+                        <path fill="#007bff"
+                            d="M7.132 0C3.197 0 0 3.124 0 6.97c0 3.844 3.197 6.969 7.132 6.969 1.557 0 2.995-.49 4.169-1.32L16.82 18 18 16.847l-5.454-5.342a6.846 6.846 0 0 0 1.718-4.536C14.264 3.124 11.067 0 7.132 0zm0 .82c3.48 0 6.293 2.748 6.293 6.15 0 3.4-2.813 6.149-6.293 6.149S.839 10.37.839 6.969C.839 3.568 3.651.82 7.132.82z">
+                        </path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+        <div class="recent-searches">
+            <ul>
+            </ul>
+        </div>
+    </div>
+    <ul class="menu">
+        <% if (user) { %>
+            <li>
+                <%= user.user_name %>님 환영합니다!
+            </li>
+            <% } %>
+                <li><a href="/logout">로그아웃</a></li>
+    </ul>
+</div>
+
+<script>
+    const searchContainer = document.querySelector('.search-container');
+    const searchInput = document.querySelector('.search-area input');
+    const recentList = document.querySelector('.recent-searches ul');
+    let debounceTimer;
+
+    searchInput.addEventListener('focus', () => {
+        searchContainer.classList.add('search-active');
+    });
+    searchInput.addEventListener('blur', () => {
+        setTimeout(() => searchContainer.classList.remove('search-active'), 200);
+    });
+
+    searchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        const keyword = searchInput.value.trim();
+
+        debounceTimer = setTimeout(() => {
+            if (keyword === '') {
+                recentList.innerHTML = '';
+                return;
+            }
+
+            fetch(`/search/related?keyword=${encodeURIComponent(keyword)}`)
+                .then(res => res.json())
+                .then(data => {
+                    recentList.innerHTML = '';
+
+                    if (data.length === 0) {
+                        recentList.innerHTML = '<li>연관된 제목 없음</li>';
+                        return;
+                    }
+
+
+                    data.forEach(title => {
+                        const li = document.createElement('li');
+                        li.textContent = title;
+                        li.addEventListener('click', () => {
+                            searchInput.value = title;
+                        });
+                        recentList.appendChild(li);
+                    });
+                })
+                .catch(err => console.error('Fetch Error:', err));
+        }, 300);
+    });
+</script>

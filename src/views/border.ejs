@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/border.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>
+        <%= title %>
+    </title>
+</head>
+
+<body>
+    <%- include('partials/headerbar', { user: user }) %>
+
+        <div class="list-container">
+            <div class="add-btn">
+                <form action="/border/write" method="get">
+                    <button type="submit">글 작성</button>
+                </form>
+            </div>
+            <table class="border-table">
+                <thead>
+                    <tr>
+                        <th class="id">번호</th>
+                        <th class="title">제목</th>
+                        <th class="name">작성자</th>
+                        <th class="view">조회수</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (borders && borders.length> 0) { %>
+                        <% borders.forEach(function(b) { %>
+                            <tr class="<%= b.is_announcement ? 'announcement' : '' %>">
+                                <td class="id">
+                                    <%= b.border_id %>
+                                </td>
+                                <td class="title">
+                                    <% if (b.is_announcement) { %>
+                                        <strong>[공지사항]</strong>
+                                        <% } %>
+                                            <a href="/border/<%= b.border_id %>">
+                                                <%= b.title %>
+                                            </a>
+                                </td>
+                                <td class="name">
+                                    <%= b.user_name %>
+                                </td>
+                                <td class="view">
+                                    <%= b.views %>
+                                </td>
+                            </tr>
+                            <% }) %>
+                                <% } else { %>
+                                    <tr>
+                                        <td colspan="4" class="empty">게시글이 없습니다. 위에서 새 글을 추가해 보세요!</td>
+                                    </tr>
+                                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <% if (totalPages> 1) { %>
+                <% if (currentPage> 1) { %>
+                    <a href="/border?page=<%= currentPage - 1 %>">Previous</a>
+                    <% } %>
+
+                        <% for (let i=1; i <=totalPages; i++) { %>
+                            <a href="/border?page=<%= i %>" class="<%= i === currentPage ? 'active' : '' %>">
+                                <%= i %>
+                            </a>
+                            <% } %>
+
+                                <% if (currentPage < totalPages) { %>
+                                    <a href="/border?page=<%= currentPage + 1 %>">Next</a>
+                                    <% } %>
+                                        <% } %>
+        </div>
+</body>
+
+<script>
+    //뒤로가기 클릭 시 강제 새로고침
+    window.onpageshow = function (event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    };
+</script>
+
+</html>

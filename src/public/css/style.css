@@ -1,0 +1,35 @@
+.pagination {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.pagination a {
+    color: #007bff;
+    padding: 8px 16px;
+    text-decoration: none;
+    transition: background-color .3s;
+    border: 1px solid #ddd;
+    margin: 0 4px;
+    border-radius: 4px;
+}
+
+.pagination a.active {
+    background-color: #007bff;
+    color: white;
+    border: 1px solid #007bff;
+}
+
+.pagination a:hover:not(.active) {
+    background-color: #ddd;
+}
+
+/* Logout Link */
+.logout-link {
+    display: inline-block;
+    margin-top: 20px;
+    background-color: #6c757d;
+}
+
+.logout-link:hover {
+    background-color: #5a6268;
+}
