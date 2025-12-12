@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/header.css">
-    <link rel="stylesheet" href="/css/borderdetail.css">
+    <link rel="stylesheet" href="/board/css/header.css">
+    <link rel="stylesheet" href="/board/css/borderdetail.css">
     <title>상세 페이지</title>
 </head>
 
@@ -26,11 +26,11 @@
     <span>조회 <%= post.views %></span>
     
     <% if(user && user.user_id === post.user_id) { %>
-    <form action="/border/update/<%= post.border_id %>" method="get">
+    <form action="/board/border/update/<%= post.border_id %>" method="get">
         <button type="submit">수정</button>
     </form>
 
-    <form id="deleteForm" action="/border/delete/<%= post.border_id %>" method="get">
+    <form id="deleteForm" action="/board/border/delete/<%= post.border_id %>" method="get">
         <button type="button" id="deleteBtn">삭제</button>
     </form>
     <% } %>

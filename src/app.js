@@ -5,7 +5,7 @@ const session = require('express-session');
 const methodOverride = require('method-override');
 
 const app = express();
-const port = 3000;
+const port = 3002;
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -27,6 +27,7 @@ app.use(methodOverride(function (req, res) {
 }));
 
 // 3. 기타 미들웨어
+app.use('/board', express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(session({
     secret: 'your_secret_key',
@@ -39,9 +40,9 @@ const indexRouter = require('./routes/index');
 const borderRouter = require('./routes/border');
 const searchRouter = require('./routes/search');
 
-app.use('/', indexRouter);
-app.use('/border', borderRouter);
-app.use('/search', searchRouter);
+app.use('/board', indexRouter);
+app.use('/board/border', borderRouter);
+app.use('/board/search', searchRouter);
 
 
 

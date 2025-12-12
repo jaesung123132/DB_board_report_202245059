@@ -21,7 +21,7 @@ router.post('/login', (req, res) => {
             const user = results[0];
             req.session.user = user;
 
-            res.redirect('/border');
+            res.redirect('/board/border');
 
         }
         else {
@@ -40,7 +40,7 @@ router.post('/signup', (req, res) => {
                 res.render('/signup', { error: 'This email is already registered.' });
             throw err;
         }
-        res.redirect('/');
+        res.redirect('/board');
     });
 
 });
@@ -48,10 +48,10 @@ router.post('/signup', (req, res) => {
 router.get('/logout', (req, res) => {
     req.session.destroy(err => {
         if (err) {
-            return res.redirect('/border');
+            return res.redirect('/board/border');
         }
         res.clearCookie('connect.sid');
-        res.redirect('/');
+        res.redirect('/board');
     });
 });
 module.exports = router;

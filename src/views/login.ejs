@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/login.css">
+    <link rel="stylesheet" href="/board/css/style.css">
+    <link rel="stylesheet" href="/board/css/login.css">
 </head>
 
 <body>
@@ -19,7 +19,7 @@
                     <%= error %>
                 </div>
                 <% } %>
-                    <form action="/login" method="POST">
+                    <form action="/board/login" method="POST">
                         <div class="input-group">
                             <input type="email" id="email" name="email" placeholder=" " required>
                             <label>email</label>
@@ -31,7 +31,7 @@
                         <button type="submit" class="login-button">Sign In</button>
                     </form>
                     <div class="signup-link">
-                        <p>Don't have an account? <a href="/signup">Sign up for free</a></p>
+                        <p>Don't have an account? <a href="/board/signup">Sign up for free</a></p>
                     </div>
         </div>
     </div>

@@ -4,7 +4,7 @@ const db = require('../config/db');
 
 // 목록
 router.get('/', (req, res) => {
-    if (!req.session.user) return res.redirect('/');
+    if (!req.session.user) return res.redirect('/board');
 
     const page = parseInt(req.query.page) || 1;
     const limit = 30;
@@ -47,13 +47,13 @@ router.get('/', (req, res) => {
 
 // 글쓰기 폼
 router.get('/write', (req, res) => {
-    if (!req.session.user) return res.redirect('/');
+    if (!req.session.user) return res.redirect('/board');
     res.render('write', { user: req.session.user });
 });
 
 // 글 등록
 router.post('/add', (req, res) => {
-    if (!req.session.user) return res.redirect('/');
+    if (!req.session.user) return res.redirect('/board');
 
     const { title, content } = req.body;
     const userId = req.session.user.user_id;
@@ -69,13 +69,13 @@ router.post('/add', (req, res) => {
             console.error('DB Insert Error:', err);
             return res.status(500).send('글 등록 중 오류가 발생했습니다.');
         }
-        res.redirect('/border');
+        res.redirect('/board/border');
     });
 });
 
 // 업데이트
 router.get('/update/:id', (req, res) => {
-    if (!req.session.user) return res.redirect('/');
+    if (!req.session.user) return res.redirect('/board');
     const { id } = req.params;
     const query = `
         SELECT b.*, u.user_id, u.user_name
@@ -102,14 +102,14 @@ router.put('/update/:id', (req, res) => {
     `;
     db.query(query, [title, content, id], (err) => {
         if (err) throw err;
-        res.redirect(`/border/${id}`);
+        res.redirect(`/board/border/${id}`);
     });
 });
 
 
 // 삭제
 router.get('/delete/:id', (req, res) => {
-    if (!req.session.user) return res.redirect('/');
+    if (!req.session.user) return res.redirect('/board');
 
     const { id } = req.params;
     const query = 'DELETE FROM border WHERE border_id = ? AND user_id = ?';
@@ -119,7 +119,7 @@ router.get('/delete/:id', (req, res) => {
             console.error('DB Error:', err);
             return res.status(500).send('DB Error');
         }
-        res.redirect('/border');
+        res.redirect('/board/border');
     });
 });
 
