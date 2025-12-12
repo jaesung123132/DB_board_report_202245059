@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/header.css">
-    <link rel="stylesheet" href="/css/border.css">
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/board/css/header.css">
+    <link rel="stylesheet" href="/board/css/border.css">
+    <link rel="stylesheet" href="/board/css/style.css">
     <title>검색 결과</title>
 </head>
 
@@ -37,7 +37,7 @@
                                     <% if (b.is_announcement) { %>
                                         <strong>[공지사항]</strong>
                                         <% } %>
-                                            <a href="/border/<%= b.border_id %>">
+                                            <a href="/board/border/<%= b.border_id %>">
                                                 <%= b.title %>
                                             </a>
                                 </td>
@@ -61,7 +61,7 @@
         </div>
 
         <div class="pagination">
-            <a href="/border">전체 게시글 보기</a>
+            <a href="/board/border">전체 게시글 보기</a>
         </div>
 </body>
 

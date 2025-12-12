@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/header.css">
-    <link rel="stylesheet" href="/css/border.css">
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/board/css/header.css">
+    <link rel="stylesheet" href="/board/css/border.css">
+    <link rel="stylesheet" href="/board/css/style.css">
     <title>
         <%= title %>
     </title>
@@ -17,7 +17,7 @@
 
         <div class="list-container">
             <div class="add-btn">
-                <form action="/border/write" method="get">
+                <form action="/board/border/write" method="get">
                     <button type="submit">글 작성</button>
                 </form>
             </div>
@@ -41,7 +41,7 @@
                                     <% if (b.is_announcement) { %>
                                         <strong>[공지사항]</strong>
                                         <% } %>
-                                            <a href="/border/<%= b.border_id %>">
+                                            <a href="/board/border/<%= b.border_id %>">
                                                 <%= b.title %>
                                             </a>
                                 </td>
@@ -65,17 +65,17 @@
         <div class="pagination">
             <% if (totalPages> 1) { %>
                 <% if (currentPage> 1) { %>
-                    <a href="/border?page=<%= currentPage - 1 %>">Previous</a>
+                    <a href="/board/border?page=<%= currentPage - 1 %>">Previous</a>
                     <% } %>
 
                         <% for (let i=1; i <=totalPages; i++) { %>
-                            <a href="/border?page=<%= i %>" class="<%= i === currentPage ? 'active' : '' %>">
+                            <a href="/board/border?page=<%= i %>" class="<%= i === currentPage ? 'active' : '' %>">
                                 <%= i %>
                             </a>
                             <% } %>
 
                                 <% if (currentPage < totalPages) { %>
-                                    <a href="/border?page=<%= currentPage + 1 %>">Next</a>
+                                    <a href="/board/border?page=<%= currentPage + 1 %>">Next</a>
                                     <% } %>
                                         <% } %>
         </div>

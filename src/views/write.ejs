@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/header.css">
-    <link rel="stylesheet" href="/css/borderdetail.css">
-    <link rel="stylesheet" href="/css/write.css">
+    <link rel="stylesheet" href="/board/css/header.css">
+    <link rel="stylesheet" href="/board/css/borderdetail.css">
+    <link rel="stylesheet" href="/board/css/write.css">
     <title>글 작성</title>
 </head>
 
@@ -28,10 +28,10 @@
             <textarea name="content" placeholder="내용을 입력하세요" required form="writeForm"></textarea>
         </div>
 
-        <form id="writeForm" action="/border/add" method="post">
+        <form id="writeForm" action="/board/border/add" method="post">
             <div class="btn-containor">
                 <button type="submit">등록</button>
-                <a id="checking" href="/border">취소</a>
+                <a id="checking" href="/board/border">취소</a>
             </div>
         </form>
 </body>
@@ -53,7 +53,7 @@
                 cancelButtonColor: "#3085d6"
             }).then((result) => {
                 if (result.isConfirmed) {
-                    window.location.href = "/border";
+                    window.location.href = "/board/border";
                 }
             });
         });
